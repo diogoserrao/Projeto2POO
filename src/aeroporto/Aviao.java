@@ -1,15 +1,17 @@
 package aeroporto;
 
-/** Representa um avião registado no aeroporto. */
-public class Aviao {
+/** Base de todos os aviões registados no aeroporto. Cada tipo define a sua prioridade base. */
+public abstract class Aviao {
+
+    private static final int PRIORIDADE_EMERGENCIA = 100;
 
     private final String matricula;
     private final String modelo;
     private final int capacidade;
     private final CompanhiaAerea companhia;
-    private int prioridadeEmergencia;
+    private boolean emergencia;
 
-    public Aviao(String matricula, String modelo, int capacidade, CompanhiaAerea companhia) {
+    protected Aviao(String matricula, String modelo, int capacidade, CompanhiaAerea companhia) {
         if (matricula == null || matricula.isBlank() || modelo == null || modelo.isBlank()) {
             throw new IllegalArgumentException("A matrícula e o modelo são obrigatórios.");
         }
@@ -24,7 +26,6 @@ public class Aviao {
         this.modelo = modelo;
         this.capacidade = capacidade;
         this.companhia = companhia;
-        this.prioridadeEmergencia = 0;
     }
 
     public String getMatricula() {
@@ -43,14 +44,23 @@ public class Aviao {
         return companhia;
     }
 
-    public int getPrioridadeEmergencia() {
-        return prioridadeEmergencia;
+    public boolean isEmergencia() {
+        return emergencia;
     }
 
-    public void definirPrioridade(int prioridade) {
-        if (prioridade < 0) {
-            throw new IllegalArgumentException("A prioridade não pode ser negativa.");
-        }
-        this.prioridadeEmergencia = prioridade;
+    public void declararEmergencia() {
+        this.emergencia = true;
+    }
+
+    public void terminarEmergencia() {
+        this.emergencia = false;
+    }
+
+    /** Prioridade normal do tipo de avião (definida pelas subclasses). */
+    protected abstract int getPrioridadeBase();
+
+    /** Prioridade efetiva: um avião em emergência passa à frente de todos. */
+    public int getPrioridade() {
+        return emergencia ? PRIORIDADE_EMERGENCIA : getPrioridadeBase();
     }
 }

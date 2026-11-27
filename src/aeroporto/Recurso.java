@@ -27,12 +27,12 @@ public abstract class Recurso implements Reservavel {
     }
 
     @Override
-    public void ocupar(Aviao aviao) {
+    public void ocupar(Aviao aviao) throws RecursoOcupadoException {
         if (aviao == null) {
             throw new IllegalArgumentException("O avião é obrigatório.");
         }
         if (!estaLivre()) {
-            throw new IllegalStateException("O recurso " + identificacao + " já está ocupado.");
+            throw new RecursoOcupadoException("O recurso " + identificacao + " já está ocupado.");
         }
         aviaoAtual = aviao;
     }

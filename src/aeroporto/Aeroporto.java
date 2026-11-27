@@ -10,6 +10,7 @@ public class Aeroporto {
     private final String nome;
     private final List<Aviao> avioes;
     private final List<Pista> pistas;
+    private final List<PortaEmbarque> portas;
     private final List<CompanhiaAerea> companhias;
 
     public Aeroporto(String nome) {
@@ -19,6 +20,7 @@ public class Aeroporto {
         this.nome = nome;
         this.avioes = new ArrayList<>();
         this.pistas = new ArrayList<>();
+        this.portas = new ArrayList<>();
         this.companhias = new ArrayList<>();
     }
 
@@ -33,12 +35,12 @@ public class Aeroporto {
         companhias.add(companhia);
     }
 
-    public void adicionarAviao(Aviao aviao) {
+    public void adicionarAviao(Aviao aviao) throws AeroportoException {
         if (aviao == null) {
             throw new IllegalArgumentException("O avião é obrigatório.");
         }
         if (pesquisarAviao(aviao.getMatricula()) != null) {
-            throw new IllegalArgumentException("Já existe um avião com essa matrícula.");
+            throw new AeroportoException("Já existe um avião com essa matrícula.");
         }
         avioes.add(aviao);
     }
@@ -48,6 +50,13 @@ public class Aeroporto {
             throw new IllegalArgumentException("A pista é obrigatória.");
         }
         pistas.add(pista);
+    }
+
+    public void adicionarPorta(PortaEmbarque porta) {
+        if (porta == null) {
+            throw new IllegalArgumentException("A porta de embarque é obrigatória.");
+        }
+        portas.add(porta);
     }
 
     public Aviao pesquisarAviao(String matricula) {
@@ -65,6 +74,10 @@ public class Aeroporto {
 
     public List<Pista> getPistas() {
         return Collections.unmodifiableList(pistas);
+    }
+
+    public List<PortaEmbarque> getPortas() {
+        return Collections.unmodifiableList(portas);
     }
 
     public List<CompanhiaAerea> getCompanhias() {
