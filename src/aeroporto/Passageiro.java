@@ -5,6 +5,7 @@ public class Passageiro {
 
     private final String nome;
     private final String documento;
+    private boolean aBordo;
 
     public Passageiro(String nome, String documento) {
         if (nome == null || nome.isBlank() || documento == null || documento.isBlank()) {
@@ -20,5 +21,17 @@ public class Passageiro {
 
     public String getDocumento() {
         return documento;
+    }
+
+    public boolean isABordo() {
+        return aBordo;
+    }
+
+    public void embarcar() {
+        this.aBordo = true;
+    }
+
+    public void desembarcar() {
+        this.aBordo = false;
     }
 }

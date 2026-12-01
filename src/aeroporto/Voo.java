@@ -116,4 +116,20 @@ public class Voo {
         }
         passageiros.add(passageiro);
     }
+
+    /** Embarca todos os passageiros registados e devolve quantos embarcaram. */
+    public int embarcarPassageiros() {
+        for (Passageiro p : passageiros) {
+            p.embarcar();
+        }
+        return passageiros.size();
+    }
+
+    /** Desembarca todos os passageiros registados e devolve quantos desembarcaram. */
+    public int desembarcarPassageiros() {
+        for (Passageiro p : passageiros) {
+            p.desembarcar();
+        }
+        return passageiros.size();
+    }
 }

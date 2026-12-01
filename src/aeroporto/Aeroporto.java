@@ -11,6 +11,7 @@ public class Aeroporto {
     private final List<Aviao> avioes;
     private final List<Pista> pistas;
     private final List<PortaEmbarque> portas;
+    private final List<Voo> voos;
     private final List<CompanhiaAerea> companhias;
 
     public Aeroporto(String nome) {
@@ -21,6 +22,7 @@ public class Aeroporto {
         this.avioes = new ArrayList<>();
         this.pistas = new ArrayList<>();
         this.portas = new ArrayList<>();
+        this.voos = new ArrayList<>();
         this.companhias = new ArrayList<>();
     }
 
@@ -59,6 +61,13 @@ public class Aeroporto {
         portas.add(porta);
     }
 
+    public void adicionarVoo(Voo voo) {
+        if (voo == null) {
+            throw new IllegalArgumentException("O voo é obrigatório.");
+        }
+        voos.add(voo);
+    }
+
     public Aviao pesquisarAviao(String matricula) {
         for (Aviao aviao : avioes) {
             if (aviao.getMatricula().equalsIgnoreCase(matricula)) {
@@ -78,6 +87,10 @@ public class Aeroporto {
 
     public List<PortaEmbarque> getPortas() {
         return Collections.unmodifiableList(portas);
+    }
+
+    public List<Voo> getVoos() {
+        return Collections.unmodifiableList(voos);
     }
 
     public List<CompanhiaAerea> getCompanhias() {
