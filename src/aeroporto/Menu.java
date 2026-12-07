@@ -1,6 +1,8 @@
 package aeroporto;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Scanner;
@@ -106,7 +108,9 @@ public class Menu {
         String numero = lerTexto("Número do voo: ");
         String origem = lerTexto("Origem: ");
         String destino = lerTexto("Destino: ");
-        LocalDateTime horario = LocalDateTime.parse(lerTexto("Horário (yyyy-MM-ddTHH:mm): "));
+        LocalDate data = LocalDate.parse(lerTexto("Data (yyyy-MM-dd): "));
+        LocalTime hora = LocalTime.parse(lerTexto("Hora (HH:mm): "));
+        LocalDateTime horario = data.atTime(hora);
         String matricula = lerTexto("Matrícula do avião: ");
         gestorVoos.criarVoo(numero, origem, destino, horario, matricula);
         System.out.println("Voo " + numero + " criado.");
